@@ -7,23 +7,39 @@ from selenium import webdriver
 @pytest.fixture(autouse=True)
 def setup(request,browser,_url):
     global driver
+    headless = request.config.getoption("--headless")
     if browser == "chrome":
-        driver = webdriver.Chrome()
+        options = webdriver.ChromeOptions()
+        if headless:
+            options.add_argument("--headless=new")
+            options.add_argument("--window-size=1920,1080")
+            options.add_argument("--no-sandbox")
+            options.add_argument("--disable-dev-shm-usage")
+        driver = webdriver.Chrome(options=options)
     elif browser == "firefox":
-        driver =  webdriver.Firefox()
+        options = webdriver.FirefoxOptions()
+        if headless:
+            options.add_argument("-headless")
+        driver = webdriver.Firefox(options=options)
     elif browser == "edge":
-        driver =  webdriver.Edge()
+        options = webdriver.EdgeOptions()
+        if headless:
+            options.add_argument("--headless=new")
+        driver = webdriver.Edge(options=options)
     else:
-        print("Please enter a valid browser")
-    driver.maximize_window()
+        raise ValueError("Please enter a valid browser: chrome, firefox or edge")
+    if not headless:
+        driver.maximize_window()
     driver.get(_url)
     request.cls.driver = driver
     yield
     driver.quit()
 
 def pytest_addoption(parser):
-    parser.addoption("--browser")
-    parser.addoption("--url")
+    parser.addoption("--browser", default="chrome")
+    parser.addoption("--url", default="https://www.yatra.com")
+    parser.addoption("--headless", action="store_true", default=False,
+                     help="Run the browser without a visible window (for CI)")
 
 @pytest.fixture(autouse=True)
 def browser(request):

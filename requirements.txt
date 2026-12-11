@@ -1,0 +1,6 @@
+selenium>=4.15
+pytest>=7.4
+pytest-html>=4.0
+ddt>=1.6
+softest>=1.0
+openpyxl>=3.1

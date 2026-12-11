@@ -15,7 +15,7 @@ class YatraHomePage(BaseDriver):
     #Locators
     # DEPART_FROM_FIELD = "(//div[@class='MuiBox-root css-1epn4zm']/descendant::p[@class='MuiTypography-root MuiTypography-body1  css-17kn1z8'])[1]"
     # DEPART_FROM_FIELD = "(//p[@class ='MuiTypography-root MuiTypography-body1 css-17kn1z8'])[1]"
-    DEPART_FROM_FIELD = "(//p[contains(@class,'css-17kn1z8')])[1]"
+    DEPART_FROM_FIELD = "(//p[contains(@class,'css-5lzk8d')])[1]"
     DEPART_FROM_INPUT_FIELD = "#input-with-icon-adornment"
     FROM_CITY_AUTO_SUGGESTIONS_LIST_LOCATOR = "//div[@class='MuiBox-root css-134xwrj']/descendant::li"
     FROM_CITY_AUTO_SUGGESTIONS_CONTAINER = "//div[@class='MuiBox-root css-134xwrj']"
